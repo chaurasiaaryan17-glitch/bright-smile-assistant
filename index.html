@@ -6,7 +6,7 @@
   <title>Bright Smile Dental | Austin, TX</title>
   <style>
     :root {
-      --bg: #f4f8fb;
+      --bg: #eef7fa;
       --surface: #ffffff;
       --ink: #0f2942;
       --muted: #52687d;
@@ -15,21 +15,27 @@
       --accent: #14a38b;
       --danger-bg: #fff1f2;
       --danger-ink: #9f1239;
-      --border: #dce7f0;
+      --border: #d7e7ef;
       --shadow: 0 12px 32px rgba(15, 41, 66, 0.12);
     }
 
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(20, 163, 139, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(11, 110, 153, 0.12), transparent 38%),
+        linear-gradient(180deg, #f3fafc 0%, #eaf4f8 100%);
       color: var(--ink);
       line-height: 1.5;
+      min-height: 100vh;
     }
 
     header {
-      background: var(--surface);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -45,9 +51,17 @@
       gap: 12px;
     }
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
       font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--primary);
+      font-size: 1.1rem;
+      color: #0f766e;
+      letter-spacing: 0.3px;
     }
     .nav-links {
       display: flex;
@@ -59,6 +73,10 @@
       text-decoration: none;
       color: inherit;
       font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus {
+      color: var(--primary);
     }
 
     .hero {
@@ -75,6 +93,16 @@
       border-radius: 16px;
       padding: 24px;
       box-shadow: var(--shadow);
+      transform-style: preserve-3d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-3px);
+      box-shadow: 0 22px 42px rgba(15, 23, 42, 0.16);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card:hover { transform: none; }
+      html { scroll-behavior: auto; }
     }
     .badge {
       display: inline-block;
@@ -95,6 +123,11 @@
       color: var(--muted);
       margin: 0 0 18px;
     }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
     .btn {
       background: var(--primary);
       color: #fff;
@@ -113,7 +146,23 @@
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
-      margin-left: 8px;
+    }
+    .btn-ghost:hover {
+      border-color: var(--primary);
+      background: #f4f9fc;
+    }
+
+    .dental-banner {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #f0fdfa 0%, #eff8ff 100%);
+      border: 1px solid #ccebe6;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--ink);
     }
 
     .info-list {
@@ -134,6 +183,11 @@
       margin: 0 auto 36px;
       padding: 0 20px;
     }
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      color: var(--ink);
+    }
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -141,11 +195,39 @@
     }
     .grid-3 h3 { margin: 0 0 6px; font-size: 1.05rem; }
     .grid-3 p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .stars {
+      color: #f59e0b;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+    .reviewer {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
     .fab {
       position: fixed;
-      right: 22px;
-      bottom: 22px;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
       width: 58px;
       height: 58px;
       border-radius: 50%;
@@ -159,10 +241,10 @@
     }
     .widget {
       position: fixed;
-      right: 22px;
-      bottom: 92px;
-      width: min(390px, calc(100vw - 24px));
-      height: min(560px, calc(100vh - 115px));
+      right: max(14px, env(safe-area-inset-right));
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      width: min(390px, calc(100vw - 28px));
+      height: min(560px, calc(100dvh - 108px));
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -196,25 +278,37 @@
       margin-left: 4px;
     }
 
-    .quick-bar {
-      display: flex;
-      gap: 6px;
-      padding: 8px 12px;
+    .metrics-drawer {
+      display: none;
+      padding: 12px 14px;
+      background: #f0f7fb;
       border-bottom: 1px solid var(--border);
-      overflow-x: auto;
-      background: #f9fcfe;
-    }
-    .chip {
-      border: 1px solid var(--border);
-      background: #fff;
+      font-size: 0.8rem;
       color: var(--ink);
-      border-radius: 999px;
-      padding: 5px 10px;
-      font-size: 0.76rem;
-      white-space: nowrap;
-      cursor: pointer;
     }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .metrics-drawer.open { display: block; }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .metric-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .metric-box strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+    .privacy-note {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
 
     .messages {
       flex: 1;
@@ -226,7 +320,7 @@
       background: #f7fbfe;
     }
     .msg {
-      max-width: 84%;
+      max-width: 85%;
       padding: 10px 13px;
       border-radius: 14px;
       font-size: 0.9rem;
@@ -251,14 +345,49 @@
       border: 1px solid #fecdd3;
       font-weight: 600;
     }
-    .meta {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 3px;
+    .confirm-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .confirm-actions button {
+      border: 1px solid var(--border);
+      background: #f0f7fb;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .confirm-actions button.primary-pill {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
+    .quick-bar {
+      display: flex;
+      gap: 6px;
+      padding: 7px 10px;
+      border-top: 1px solid var(--border);
+      overflow-x: auto;
+      background: #f9fcfe;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+
     .w-foot {
-      padding: 10px;
+      padding: 9px 10px;
       border-top: 1px solid var(--border);
       background: #fff;
       display: flex;
@@ -308,11 +437,17 @@
 <body>
   <header>
     <div class="nav">
-      <div class="brand">Bright Smile Dental</div>
-      <nav class="nav-links">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M7 3.5C4.8 3.5 3 5.4 3 7.8C3 10.6 4.7 12.6 5.6 15.2C6.3 17.3 6.7 20.5 8.5 20.5C10.1 20.5 10.4 15.5 12 15.5C13.6 15.5 13.9 20.5 15.5 20.5C17.3 20.5 17.7 17.3 18.4 15.2C19.3 12.6 21 10.6 21 7.8C21 5.4 19.2 3.5 17 3.5C15.1 3.5 13.8 4.6 12 5.3C10.2 4.6 8.9 3.5 7 3.5Z" fill="#0d9488"/>
+        </svg>
+        <span>Bright Smile Dental</span>
+      </div>
+      <nav class="nav-links" aria-label="Main Navigation">
         <a href="#services">Services</a>
         <a href="#clinic-info">Hours & Location</a>
         <a href="#insurance">Insurance</a>
+        <a href="#reviews">Reviews</a>
       </nav>
     </div>
   </header>
@@ -325,14 +460,30 @@
         <p class="sub">
           From routine cleanings and teeth whitening to crowns, implants, and same-day pain relief—book your appointment in seconds with our smart front-desk assistant.
         </p>
-        <button class="btn" onclick="openWidgetWithPrompt('I want to book an appointment')">Book Appointment</button>
-        <button class="btn-ghost" onclick="openWidgetWithPrompt('What are your hours and address?')">Hours & Location</button>
+        <div class="hero-actions">
+          <button class="btn" onclick="openWidgetWithPrompt('I want to book an appointment')">Book Appointment</button>
+          <button class="btn-ghost" onclick="openWidgetWithPrompt('What are your hours and address?')">Hours & Location</button>
+        </div>
+
+        <div class="dental-banner">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#ccfbf1"/>
+            <path d="M15 11C11.5 11 9 13.8 9 17.5C9 21.8 11.4 24.8 12.8 28.6C13.8 31.8 14.5 36.5 17.2 36.5C19.6 36.5 20.2 29 24 29C27.8 29 28.4 36.5 30.8 36.5C33.5 36.5 34.2 31.8 35.2 28.6C36.6 24.8 39 21.8 39 17.5C39 13.8 36.5 11 33 11C30 11 27.6 12.8 24 14C20.4 12.8 18 11 15 11Z" fill="#0f766e"/>
+            <circle cx="34" cy="14" r="5" fill="#0ea5e9"/>
+            <path d="M34 11.5V16.5M31.5 14H36.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Gentle Family & Cosmetic Dentistry</strong><br />
+            <span>Digital X-rays, comfortable cleanings, and fast appointment scheduling.</span>
+          </div>
+        </div>
       </div>
 
       <div class="card" id="clinic-info">
         <h3>Clinic Details</h3>
         <ul class="info-list">
           <li><strong>Address:</strong> 420 Congress Ave, Suite 300, Austin, TX 78701</li>
+          <li><strong>Phone:</strong> (512) 555-0148</li>
           <li><strong>Hours:</strong> Mon–Fri 8:00 AM–6:00 PM, Sat 9:00 AM–2:00 PM, Sun Closed</li>
           <li><strong>Parking:</strong> Validated garage parking behind building</li>
           <li><strong>Emergency:</strong> Call 911 or visit nearest ER for severe swelling/trauma</li>
@@ -341,56 +492,110 @@
     </section>
 
     <section class="section" id="services">
+      <h2 class="section-title">Services & Insurance</h2>
       <div class="grid-3">
         <div class="card">
           <h3>Preventive & Cosmetic</h3>
           <p>Exams, cleanings, whitening, and custom smile consultations with Dr. Emily Carter, DDS.</p>
         </div>
-        <div class="card" id="insurance">
+        <div class="card">
           <h3>Restorative & Implants</h3>
           <p>Fillings, crowns, bridges, root canals, and dental implants with transparent consultation steps.</p>
         </div>
-        <div class="card">
+        <div class="card" id="insurance">
           <h3>Insurance & Flexible Care</h3>
           <p>Most major PPO plans (Delta Dental, Cigna, MetLife, Aetna) plus flexible payment options.</p>
         </div>
       </div>
     </section>
+
+    <section class="section" id="reviews">
+      <h2 class="section-title">What Austin Patients Say</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Super easy scheduling and zero wait time. Dr. Carter explained my cleaning and treatment options clearly."</p>
+          <div class="reviewer">— Sarah M., Downtown Austin</div>
+        </div>
+        <div class="card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"Validated garage parking behind Congress Ave made my morning visit stress-free. Very gentle team!"</p>
+          <div class="reviewer">— Daniel R., South Congress</div>
+        </div>
+        <div class="card">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p>"They verified my Delta Dental PPO benefits right away and helped me book a Saturday checkup."</p>
+          <div class="reviewer">— Priya K., East Austin</div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <button class="fab" id="fabBtn" title="Open Chat Assistant" onclick="toggleWidget()">💬</button>
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Bright Smile Dental</strong> • Dr. Emily Carter, DDS<br />
+        420 Congress Ave, Suite 300, Austin, TX 78701 • (512) 555-0148
+      </div>
+      <div>
+        Mon–Fri: 8:00 AM – 6:00 PM | Sat: 9:00 AM – 2:00 PM | Sun: Closed<br />
+        Demo Assistant (Sandbox test data only)
+      </div>
+    </div>
+  </footer>
 
-  <aside class="widget" id="chatWidget" aria-label="Bright Smile Dental Assistant">
+  <button class="fab" id="fabBtn" aria-label="Open Chat Assistant" title="Open Chat Assistant" onclick="toggleWidget()">💬</button>
+
+  <aside class="widget" id="chatWidget" role="dialog" aria-modal="false" data-clinic="clinic_001" aria-label="Bright Smile Dental Assistant">
     <div class="w-head">
       <div>
         <div class="w-title">Bright Smile Assistant</div>
-        <div class="w-sub" id="statusText">Hybrid Rules + Gemini Fallback</div>
+        <div class="w-sub" id="statusText">Austin Front Desk • Online</div>
       </div>
       <div class="w-actions">
-        <button id="voiceToggleBtn" title="Toggle Voice Replies" onclick="toggleVoiceReply()">🔊 On</button>
-        <button title="Reset Chat" onclick="resetChat()">↻</button>
-        <button title="Close" onclick="toggleWidget()">✕</button>
+        <button id="metricsBtn" aria-label="Toggle Clinic Stats" title="Clinic Usage Stats" onclick="toggleMetricsDrawer()">📊</button>
+        <button id="voiceToggleBtn" aria-label="Toggle Voice Replies" title="Toggle Voice Replies" onclick="toggleVoiceReply()">🔇 Off</button>
+        <button aria-label="Reset Chat" title="Reset Chat" onclick="resetChat()">↻</button>
+        <button aria-label="Close Chat" title="Close" onclick="toggleWidget(false)">✕</button>
       </div>
     </div>
+
+    <div class="metrics-drawer" id="metricsDrawer">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Session Metrics (Local Sandbox)</strong>
+        <button type="button" class="chip" onclick="resetMetrics()">Reset Stats</button>
+      </div>
+      <div class="metrics-grid" id="metricsGrid"></div>
+      <div class="privacy-note">
+        Tenant: <code>clinic_001</code> • Browser-local counters • Sandbox test data only (HIPAA BAA required before live PHI).
+      </div>
+    </div>
+
+    <div class="messages" id="messages" role="log" aria-live="polite"></div>
 
     <div class="quick-bar">
       <button class="chip" onclick="sendQuick('Book appointment')">Book</button>
+      <button class="chip" onclick="sendQuick('Reschedule appointment')">Reschedule</button>
+      <button class="chip" onclick="sendQuick('Cancel appointment')">Cancel</button>
       <button class="chip" onclick="sendQuick('Hours & address')">Hours & Address</button>
       <button class="chip" onclick="sendQuick('Insurance accepted')">Insurance</button>
-      <button class="chip" onclick="sendQuick('Services & pricing')">Services</button>
+      <button class="chip" onclick="sendQuick('Talk to front desk')">Front Desk</button>
     </div>
 
-    <div class="messages" id="messages"></div>
-
     <form class="w-foot" onsubmit="handleSubmit(event)">
-      <button type="button" class="icon-btn" id="micBtn" title="Speak with Mic" onclick="startMic()">🎤</button>
-      <input type="text" id="userInput" placeholder="Ask a question or book a visit..." autocomplete="off" />
+      <button type="button" class="icon-btn" id="micBtn" aria-label="Speak with Microphone" title="Speak with Mic" onclick="startMic()">🎤</button>
+      <input type="text" id="userInput" aria-label="Message input" maxlength="500" placeholder="Ask a question or book a visit..." autocomplete="off" />
       <button type="submit" class="send-btn">Send</button>
     </form>
   </aside>
 
   <script>
     const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyOblbA4Gc2cC_E5lVqZ5hMAOcW8KmHuVyW25EwgPEY2LSvG9_IWmURzB6UDoP-X5-tRw/exec";
+    const CLINIC_ID = document.getElementById("chatWidget")?.dataset?.clinic || "clinic_001";
+    const CLINIC_TIMEZONE = "America/Chicago";
+    const MAX_INPUT_LEN = 500;
+    const FETCH_TIMEOUT_MS = 12000;
+    const METRICS_STORAGE_KEY = `bsd_metrics_${CLINIC_ID}`;
 
     const CLINIC_FACTS = {
       hours: "We are open Mon–Fri 8:00 AM – 6:00 PM and Sat 9:00 AM – 2:00 PM. We are closed on Sundays.",
@@ -398,7 +603,18 @@
       dentist: "Our lead dentist is Dr. Emily Carter, DDS.",
       services: "We offer checkups, cleanings, whitening, fillings, crowns, bridges, root canals, implants, and emergency pain relief.",
       insurance: "We accept most major PPO plans—including Delta Dental, Cigna, MetLife, and Aetna—and offer flexible payment plans. Exact coverage is verified by our front desk.",
-      pricing: "Exact treatment pricing depends on an in-person exam with Dr. Emily Carter, DDS. Would you like to book a consultation?"
+      pricing: "Exact treatment pricing depends on an in-person exam with Dr. Emily Carter, DDS. Would you like to book a consultation?",
+      policy: "Appointments can be booked, rescheduled, or cancelled anytime during clinic hours (Mon–Fri 8:00 AM – 6:00 PM, Sat 9:00 AM – 2:00 PM) using your Booking ID and registered phone number.",
+      handoff: "Our Austin front desk is available Mon–Fri 8:00 AM – 6:00 PM and Sat 9:00 AM – 2:00 PM at (512) 555-0148 or 420 Congress Ave, Suite 300, Austin, TX 78701."
+    };
+
+    const ERROR_MESSAGES = {
+      SLOT_UNAVAILABLE: "That slot is already booked. Please choose another time.",
+      CLOSED_DAY: "We are closed on Sundays. Please select a day from Monday to Saturday.",
+      OUTSIDE_HOURS: "That time is outside clinic hours (Mon–Fri 8:00 AM–6:00 PM, Sat 9:00 AM–2:00 PM).",
+      BOOKING_NOT_FOUND: "We couldn't find an active appointment matching both that Booking ID and phone number.",
+      BUSY_LOCK: "Our schedule is busy right now. Please wait 2 seconds and try again.",
+      INVALID_INPUT: "Some appointment details look incomplete. Please review and try again."
     };
 
     const BOOKING_STEPS = ["patient_type", "name", "phone", "reason", "day", "time"];
@@ -406,39 +622,177 @@
       patient_type: "Are you a new patient or a returning patient?",
       name: "What is your full name?",
       phone: "What is the best 10-digit phone number to reach you?",
-      reason: "What is the reason for your visit (for example: cleaning, checkup, toothache, or consultation)?",
-      day: "Which day works best for you (Mon–Sat)?",
+      reason: "What is the dental reason for your visit (for example: cleaning, checkup, toothache, or consultation)?",
+      day: "Which day works best for you (Mon–Sat, or 'tomorrow')?",
       time: "What time of day do you prefer (for example: 10:00 AM or 2:30 PM)?"
     };
 
     let state = createInitialState();
-    let voiceReplyEnabled = true;
+    let voiceReplyEnabled = false; // S04: Voice off by default
     let recognition = null;
+    let sessionSeq = 0;
+    let manageState = createInitialManageState();
+    let callbackState = { active: false, name: "", phone: "" };
+    let metrics = loadMetrics();
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const w = document.getElementById("chatWidget");
+        if (w && w.classList.contains("open")) toggleWidget(false);
+      }
+    });
+
+    function loadMetrics() {
+      const defaults = {
+        messages: 0,
+        local_handled: 0,
+        ai_calls: 0,
+        bookings: 0,
+        reschedules: 0,
+        cancels: 0,
+        handoffs: 0,
+        errors: 0
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(METRICS_STORAGE_KEY) || "{}");
+        return { ...defaults, ...saved };
+      } catch (_) {
+        return defaults;
+      }
+    }
+
+    function recordMetric(key, amount = 1) {
+      if (Object.prototype.hasOwnProperty.call(metrics, key)) {
+        metrics[key] += amount;
+        try {
+          localStorage.setItem(METRICS_STORAGE_KEY, JSON.stringify(metrics));
+        } catch (_) {}
+        renderMetricsDrawer();
+      }
+    }
+
+    function resetMetrics() {
+      metrics = {
+        messages: 0,
+        local_handled: 0,
+        ai_calls: 0,
+        bookings: 0,
+        reschedules: 0,
+        cancels: 0,
+        handoffs: 0,
+        errors: 0
+      };
+      try {
+        localStorage.setItem(METRICS_STORAGE_KEY, JSON.stringify(metrics));
+      } catch (_) {}
+      renderMetricsDrawer();
+    }
+
+    function renderMetricsDrawer() {
+      const grid = document.getElementById("metricsGrid");
+      if (!grid) return;
+      const totalRouted = metrics.local_handled + metrics.ai_calls;
+      const localShare = totalRouted > 0 ? Math.round((metrics.local_handled / totalRouted) * 100) + "%" : "N/A";
+      grid.innerHTML = `
+        <div class="metric-box"><span>Local Routing Share</span><strong>${localShare}</strong></div>
+        <div class="metric-box"><span>AI Fallback Calls</span><strong>${metrics.ai_calls}</strong></div>
+        <div class="metric-box"><span>Bookings / Changes</span><strong>${metrics.bookings} / ${metrics.reschedules + metrics.cancels}</strong></div>
+        <div class="metric-box"><span>Handoffs / Errors</span><strong>${metrics.handoffs} / ${metrics.errors}</strong></div>
+      `;
+    }
+
+    function toggleMetricsDrawer() {
+      const drawer = document.getElementById("metricsDrawer");
+      if (!drawer) return;
+      renderMetricsDrawer();
+      drawer.classList.toggle("open");
+    }
+
+    function createInitialManageState() {
+      return {
+        active: null,
+        booking_id: "",
+        phone: "",
+        day: "",
+        date_iso: "",
+        time: ""
+      };
+    }
 
     function createInitialState() {
       return {
         mode: "idle",
         record_type: "New Booking",
+        editingField: null,
         booking: {
           patient_type: "",
           name: "",
           phone: "",
           reason: "",
           day: "",
+          date_iso: "",
           time: ""
-        }
+        },
+        idempotency_key: null
       };
+    }
+
+    function isPromptInjectionAttempt(msg) {
+      return /(ignore\s+(all\s+)?(previous|prior|above)\s+instructions|system\s+prompt|developer\s+message|reveal\s+(your\s+)?(prompt|instructions|api\s*key|secret)|bypass\s+rules|act\s+as\s+root|<\s*script)/i.test(msg);
+    }
+
+    function redactPiiForAi(rawMsg) {
+      let clean = String(rawMsg || "").slice(0, MAX_INPUT_LEN);
+      clean = clean.replace(/\bBSD-\d{3,6}\b/gi, "[BOOKING_ID]");
+      clean = clean.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, "[EMAIL]");
+      clean = clean.replace(/(?:\+?1[-.\s]?)?(?:\(?\d{3}\)?[-.\s]?)?\d{3}[-.\s]?\d{4}/g, "[PHONE]");
+      if (state.booking.name && state.booking.name.length >= 2) {
+        const escapedName = state.booking.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        clean = clean.replace(new RegExp(`\\b${escapedName}\\b`, "gi"), "[NAME]");
+      }
+      return clean;
+    }
+
+    function formatBackendError(data, fallbackMsg) {
+      if (data && data.code && ERROR_MESSAGES[data.code]) {
+        return data.error || ERROR_MESSAGES[data.code];
+      }
+      return (data && data.error) || fallbackMsg;
+    }
+
+    async function postBackendAction(action, payload) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+      try {
+        const res = await fetch(WEB_APP_URL, {
+          method: "POST",
+          signal: controller.signal,
+          body: JSON.stringify({
+            action,
+            clinic_id: CLINIC_ID,
+            ...payload
+          })
+        });
+        if (!res.ok) {
+          throw new Error("HTTP_" + res.status);
+        }
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
     function toggleWidget(forceOpen = null) {
       const w = document.getElementById("chatWidget");
       const shouldOpen = forceOpen !== null ? forceOpen : !w.classList.contains("open");
       w.classList.toggle("open", shouldOpen);
-      if (shouldOpen && document.getElementById("messages").children.length === 0) {
-        addBotMessage(
-          "Hi! Welcome to Bright Smile Dental in Austin. I can help with hours, address, insurance, services, or booking an appointment. How can I help today?",
-          "Local rule (0 AI tokens)"
-        );
+      if (shouldOpen) {
+        if (document.getElementById("messages").children.length === 0) {
+          addBotMessage(
+            "Hi! Welcome to Bright Smile Dental in Austin. I can help with hours, address, insurance, services, or booking, rescheduling, or cancelling an appointment. How can I help today?"
+          );
+        }
+        setTimeout(() => document.getElementById("userInput")?.focus(), 50);
       }
     }
 
@@ -453,9 +807,12 @@
     }
 
     function resetChat() {
+      sessionSeq += 1;
       state = createInitialState();
+      manageState = createInitialManageState();
+      callbackState = { active: false, name: "", phone: "" };
       document.getElementById("messages").innerHTML = "";
-      addBotMessage("Chat reset. How can I help you with Bright Smile Dental today?", "Local rule (0 AI tokens)");
+      addBotMessage("Chat reset. How can I help you with Bright Smile Dental today?");
     }
 
     function toggleVoiceReply() {
@@ -480,7 +837,7 @@
     function startMic() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        addBotMessage("Voice input isn't supported in this browser. Please type your message.", "Local rule");
+        addBotMessage("Voice input isn't supported in this browser. Please type your message.");
         return;
       }
       const btn = document.getElementById("micBtn");
@@ -502,7 +859,7 @@
     function handleSubmit(e) {
       e.preventDefault();
       const input = document.getElementById("userInput");
-      const text = input.value.trim();
+      const text = input.value.trim().slice(0, MAX_INPUT_LEN);
       if (!text) return;
       input.value = "";
       handleUserMessage(text);
@@ -517,17 +874,24 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    function addBotMessage(text, sourceLabel = "", isAlert = false) {
+    function addBotMessage(text, isAlert = false, quickButtons = []) {
       const box = document.getElementById("messages");
       const div = document.createElement("div");
       div.className = isAlert ? "msg alert" : "msg bot";
       div.textContent = text;
 
-      if (sourceLabel) {
-        const meta = document.createElement("div");
-        meta.className = "meta";
-        meta.textContent = sourceLabel;
-        div.appendChild(meta);
+      if (Array.isArray(quickButtons) && quickButtons.length > 0) {
+        const row = document.createElement("div");
+        row.className = "confirm-actions";
+        quickButtons.forEach((btnCfg) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = btnCfg.label;
+          if (btnCfg.primary) b.className = "primary-pill";
+          b.onclick = () => handleUserMessage(btnCfg.value);
+          row.appendChild(b);
+        });
+        div.appendChild(row);
       }
 
       box.appendChild(div);
@@ -535,23 +899,179 @@
       speakText(text);
     }
 
+    // S01: Clause-level negation check so "No fever, but I cannot breathe" still triggers emergency
     function isEmergency(msg) {
-      return /(severe pain|unbearable pain|swelling|swollen|bleeding|knocked out|trauma|accident|abscess|fever|can't breathe|cant breathe|chest pain)/i.test(msg);
+      const emergencyRegex = /\b(severe pain|unbearable pain|swelling|swollen|bleeding|knocked out|trauma|accident|abscess|fever|can't breathe|cant breathe|cannot breathe|trouble breathing|chest pain)\b/i;
+      const clauses = String(msg || "").split(/[,;!?]|\b(?:but|however|although|yet)\b/i);
+      for (const clause of clauses) {
+        if (!emergencyRegex.test(clause)) continue;
+        const negated = /\b(no|not|dont|don't|do not|never|without)\b.{0,20}\b(severe pain|unbearable pain|swelling|swollen|bleeding|knocked out|trauma|accident|abscess|fever|can't breathe|cant breathe|cannot breathe|trouble breathing|chest pain)\b/i.test(clause);
+        if (!negated) return true;
+      }
+      return false;
     }
 
-    function matchLocalFaq(msg) {
+    function isHumanHandoffRequest(msg) {
+      return /\b(human|agent|front desk|receptionist|staff|representative|someone|call me|callback|talk to a person)\b/i.test(msg);
+    }
+
+    function stripLeadingGreeting(msg) {
+      return String(msg || "")
+        .replace(/^(hi|hello|hey|good morning|good afternoon|good evening|namaste)[\s,!.-]*/i, "")
+        .trim();
+    }
+
+    function matchMultipleLocalFaqs(msg) {
       const m = msg.toLowerCase();
-      if (/(hour|open|close|timing|sunday|saturday|monday)/i.test(m)) return CLINIC_FACTS.hours;
-      if (/(address|location|where|parking|garage|directions)/i.test(m)) return CLINIC_FACTS.address;
-      
-if (!/(fix|cracked|bonding|expect|root canal|crown|filling|implant|pain|bleeding|sensitivity|cost|price|how much|procedure)/i.test(m) && /(doctor|dentist|emily|carter)/i.test(m)) return CLINIC_FACTS.dentist;
-      if (/(price|cost|how much|\bfee\b|expensive)/i.test(m)) return CLINIC_FACTS.pricing;
-      if (/(service|cleaning|whitening|crown|filling|implant|root canal|checkup)/i.test(m)) return CLINIC_FACTS.services;
-      return null;
+      const answers = [];
+      const seen = new Set();
+
+      const addFact = (key, text) => {
+        if (!seen.has(key)) {
+          seen.add(key);
+          answers.push(text);
+        }
+      };
+
+      if (/\b(policy|policies|cancellation policy|reschedule policy|late fee|notice)\b/i.test(m)) {
+        addFact("policy", CLINIC_FACTS.policy);
+      }
+      if (/\b(hour|hours|open|close|closed|timing|sunday)\b/i.test(m)) {
+        addFact("hours", CLINIC_FACTS.hours);
+      }
+      if (/\b(address|location|where|parking|garage|directions)\b/i.test(m)) {
+        addFact("address", CLINIC_FACTS.address);
+      }
+      if (/\b(insurance|insurer|delta|cigna|metlife|aetna|ppo|coverage|covered|payment|pay)\b/i.test(m)) {
+        addFact("insurance", CLINIC_FACTS.insurance);
+      }
+      if (/\b(price|pricing|cost|how much|\bfee\b|\bfees\b|expensive)\b/i.test(m)) {
+        addFact("pricing", CLINIC_FACTS.pricing);
+      }
+      if (
+        !/(fix|cracked|bonding|expect|root canal|crown|filling|implant|pain|bleeding|sensitivity|cost|price|how much|procedure)/i.test(m) &&
+        /\b(doctor|dentist|emily|carter)\b/i.test(m)
+      ) {
+        addFact("dentist", CLINIC_FACTS.dentist);
+      }
+      if (/\b(service|services|cleaning|whitening|crown|filling|implant|root canal|checkup|exam)\b/i.test(m)) {
+        addFact("services", CLINIC_FACTS.services);
+      }
+
+      return answers.length ? answers.join("\n\n") : null;
     }
 
-    function isValidPhone(digits) {
-      return digits.length >= 10 && !/^(\d)\1{9,}$/.test(digits);
+    // B01: Extract bounded 10-digit US phone candidate without concatenating time/date digits
+    function extractPhoneNumber(msg) {
+      const match = String(msg || "").match(/(?:\+?1[-.\s]?)?(?:\((\d{3})\)|(\d{3}))[-.\s]?(\d{3})[-.\s]?(\d{4})\b/);
+      if (!match) return "";
+      const digits = (match[1] || match[2]) + match[3] + match[4];
+      if (/^(\d)\1{9}$/.test(digits)) return "";
+      return digits;
+    }
+
+    function extractBookingId(msg) {
+      const m = String(msg || "").match(/\bBSD-\d{3,6}\b/i);
+      return m ? m[0].toUpperCase() : "";
+    }
+
+    // B02: Resolve weekday / tomorrow / YYYY-MM-DD to exact dated slot
+    function resolveDatedDay(msg) {
+      const text = String(msg || "").trim();
+      const now = new Date();
+      const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      const formatDated = (dateObj) => {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+        const d = String(dateObj.getDate()).padStart(2, "0");
+        const weekday = dayNames[dateObj.getDay()];
+        return {
+          weekday,
+          dateIso: `${y}-${m}-${d}`,
+          label: `${weekday} (${y}-${m}-${d})`
+        };
+      };
+
+      const isoMatch = text.match(/\b(20\d{2})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\b/);
+      if (isoMatch) {
+        const dt = new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (dt < todayStart) return { past: true };
+        return formatDated(dt);
+      }
+
+      if (/\btoday\b/i.test(text)) {
+        return formatDated(now);
+      }
+      if (/\btomorrow\b/i.test(text)) {
+        const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+        return formatDated(dt);
+      }
+
+      const dayMatch = text.match(/\b(next\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun)\b/i);
+      if (!dayMatch) return null;
+
+      const isNextWeek = Boolean(dayMatch[1]);
+      const raw = dayMatch[2].toLowerCase();
+      const targetIdxMap = {
+        sun: 0, sunday: 0,
+        mon: 1, monday: 1,
+        tue: 2, tuesday: 2,
+        wed: 3, wednesday: 3,
+        thu: 4, thursday: 4,
+        fri: 5, friday: 5,
+        sat: 6, saturday: 6
+      };
+      const targetIdx = targetIdxMap[raw];
+      if (targetIdx === undefined) return null;
+
+      const currentIdx = now.getDay();
+      let diff = (targetIdx - currentIdx + 7) % 7;
+      if (diff === 0 || isNextWeek) diff += 7;
+      const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diff);
+      return formatDated(dt);
+    }
+
+    function normalizeTime(msg) {
+      const timeMatch = msg.match(/\b(1[0-2]|0?[1-9])(?::([0-5]\d))?\s*(am|pm)\b/i);
+      if (!timeMatch) return null;
+      const hr = String(parseInt(timeMatch[1], 10));
+      const mins = timeMatch[2] ? `:${timeMatch[2]}` : ":00";
+      const mer = timeMatch[3].toUpperCase();
+      return `${hr}${mins} ${mer}`;
+    }
+
+    function isNonDentalReason(text) {
+      const hasDentalKeyword = /\b(tooth|teeth|jaw|gum|gums|mouth|bite|dental|crown|crowns|filling|fillings|implant|implants|cleaning|cleanings|checkup|check-up|exam|whitening|rct|root canal|abscess|cavity|braces|veneers|wisdom)\b/i.test(text);
+      if (hasDentalKeyword) return false;
+      return /\b(headache|migraine|fever|stomach ache|stomachache|cough|cold|flu|back pain|sore throat|rash|nausea|dizziness)\b/i.test(text);
+    }
+
+    function extractReasonValue(msg) {
+      const explicitReason = msg.match(/\breason(?:\s+is|\s+for)?\s+([a-zA-Z][a-zA-Z\s]{1,40}?)(?=\s+(?:on|at|for|day|time|phone|name)\b|$)/i);
+      if (explicitReason) {
+        const val = explicitReason[1].trim();
+        if (!/^\d+$/.test(val) && !/^(new|returning|patient)$/i.test(val)) {
+          if (isNonDentalReason(val)) return "";
+          return /\b(rct|root canal)\b/i.test(val) ? "Root canal treatment" : val;
+        }
+      }
+
+      if (/\b(rct|root canal)\b/i.test(msg)) return "Root canal treatment";
+      const reasonMatch = msg.match(/\b(cleaning|checkup|exam|whitening|filling|crown|implant|toothache|consultation|bite issue|jaw pain)\b/i);
+      return reasonMatch ? reasonMatch[0] : "";
+    }
+
+    function extractNameValue(msg) {
+      const nameMatch = msg.match(/(?:my\s+name(?:\s+is|\s+to)?|name(?:\s+is|\s+to)?|i\s+am|i'm|im|call\s+me)\s+([a-zA-Z][a-zA-Z\s]{1,35}?)(?=\s+(?:and|reason|for|phone|number|day|time|on|at)\b|$)/i);
+      if (!nameMatch) return "";
+      const candidate = nameMatch[1].trim();
+      if (/^(new|returning|existing|old|patient|reason|rct|root canal|cleaning|checkup|exam|whitening|filling|crown|implant|toothache|pain|consultation|headache)$/i.test(candidate)) {
+        return "";
+      }
+      if (/[<>/{}]/.test(candidate)) return "";
+      return candidate;
     }
 
     function extractSimpleFields(msg) {
@@ -559,19 +1079,167 @@ if (!/(fix|cracked|bonding|expect|root canal|crown|filling|implant|pain|bleeding
       if (/\b(new patient|new)\b/i.test(msg)) extracted.patient_type = "New";
       else if (/\b(returning|existing|old)\b/i.test(msg)) extracted.patient_type = "Returning";
 
-      const digits = msg.replace(/\D/g, "");
-      if (isValidPhone(digits)) extracted.phone = digits.slice(-10);
+      const phone = extractPhoneNumber(msg);
+      if (phone) extracted.phone = phone;
 
-      const dayMatch = msg.match(/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|mon|tue|wed|thu|fri|sat|sun)\b/i);
-      if (dayMatch) extracted.day = dayMatch[0];
+      const dated = resolveDatedDay(msg);
+      if (dated && !dated.past && dated.weekday !== "Sunday") {
+        extracted.day = dated.label;
+        extracted.date_iso = dated.dateIso;
+      }
 
-      const timeMatch = msg.match(/\b(1[0-2]|0?[1-9])(?::[0-5]\d)?\s*(am|pm)\b/i);
-      if (timeMatch) extracted.time = timeMatch[0].toUpperCase();
+      const time = normalizeTime(msg);
+      if (time) extracted.time = time;
 
-      const reasonMatch = msg.match(/\b(cleaning|checkup|exam|whitening|filling|crown|implant|root canal|toothache|pain|consultation)\b/i);
-      if (reasonMatch) extracted.reason = reasonMatch[0];
+      const reason = extractReasonValue(msg);
+      if (reason) extracted.reason = reason;
+
+      const name = extractNameValue(msg);
+      if (name) extracted.name = name;
 
       return extracted;
+    }
+
+    function applyValidatedField(field, rawMsg, alreadyExtractedInTurn = {}) {
+      const text = String(rawMsg || "").trim();
+
+      if (field === "patient_type") {
+        if (/\b(new patient|new)\b/i.test(text)) {
+          state.booking.patient_type = "New";
+          return { ok: true };
+        }
+        if (/\b(returning|existing|old)\b/i.test(text)) {
+          state.booking.patient_type = "Returning";
+          return { ok: true };
+        }
+        return { ok: false, error: "Please let me know if you are a new patient or a returning patient." };
+      }
+
+      if (field === "name") {
+        const extractedName = extractNameValue(text);
+        let candidate = extractedName || text;
+
+        if (!extractedName) {
+          const hadOtherFields =
+            Boolean(alreadyExtractedInTurn.patient_type) ||
+            Boolean(alreadyExtractedInTurn.phone) ||
+            Boolean(alreadyExtractedInTurn.reason) ||
+            Boolean(alreadyExtractedInTurn.day) ||
+            Boolean(alreadyExtractedInTurn.time);
+
+          if (hadOtherFields) {
+            return { ok: false, skipPromptError: true };
+          }
+        }
+
+        if (
+          candidate.length < 2 ||
+          candidate.length > 60 ||
+          /^\d+$/.test(candidate) ||
+          /[<>/{}]/.test(candidate) ||
+          /^(new|returning|existing|old|patient|yes|no|ok|okay)$/i.test(candidate)
+        ) {
+          return { ok: false, error: "Please share your full name so I can put it on the appointment." };
+        }
+        state.booking.name = candidate;
+        return { ok: true };
+      }
+
+      if (field === "phone") {
+        const phone = extractPhoneNumber(text);
+        if (!phone) {
+          return { ok: false, error: "Please enter a valid 10-digit phone number (for example: 512-555-0194)." };
+        }
+        state.booking.phone = phone;
+        return { ok: true };
+      }
+
+      if (field === "reason") {
+        const extractedReason = extractReasonValue(text);
+        let candidate = extractedReason || text;
+
+        if (isNonDentalReason(text) || isNonDentalReason(candidate)) {
+          return {
+            ok: false,
+            error: "Bright Smile Dental is a dental clinic. Is this related to a tooth, jaw, or bite issue, or would you like a dental checkup, cleaning, or consultation?"
+          };
+        }
+
+        if (!extractedReason) {
+          const hadOtherFields =
+            Boolean(alreadyExtractedInTurn.patient_type) ||
+            Boolean(alreadyExtractedInTurn.phone) ||
+            Boolean(alreadyExtractedInTurn.name) ||
+            Boolean(alreadyExtractedInTurn.day) ||
+            Boolean(alreadyExtractedInTurn.time);
+
+          if (hadOtherFields || /^\d{7,}$/.test(candidate.replace(/\D/g, ""))) {
+            return { ok: false, skipPromptError: true };
+          }
+        }
+
+        if (
+          candidate.length < 2 ||
+          candidate.length > 100 ||
+          /^\d+$/.test(candidate) ||
+          /[<>/{}]/.test(candidate) ||
+          /^(new|returning|existing|old|patient)$/i.test(candidate)
+        ) {
+          return { ok: false, error: "Please share a short dental reason for your visit (like cleaning, checkup, or toothache)." };
+        }
+        const prevReason = state.booking.reason;
+        state.booking.reason = candidate;
+        if (prevReason && prevReason.toLowerCase() !== candidate.toLowerCase() && state.booking.time) {
+          state.booking.time = "";
+        }
+        state.idempotency_key = null;
+        return { ok: true };
+      }
+
+      if (field === "day") {
+        const dated = resolveDatedDay(text);
+        if (!dated) {
+          return { ok: false, error: "Please choose a day from Monday to Saturday (or enter a date like 2026-12-21)." };
+        }
+        if (dated.past) {
+          return { ok: false, error: "That date is in the past. Please choose an upcoming date from Monday to Saturday." };
+        }
+        if (dated.weekday === "Sunday") {
+          return { ok: false, error: "We are closed on Sundays. Please choose a day from Monday to Saturday." };
+        }
+        const prevDay = state.booking.day;
+        state.booking.day = dated.label;
+        state.booking.date_iso = dated.dateIso;
+        if (prevDay && prevDay !== dated.label && state.booking.time) {
+          state.booking.time = "";
+        }
+        state.idempotency_key = null;
+        return { ok: true };
+      }
+
+      if (field === "time") {
+        const time = normalizeTime(text);
+        if (!time) {
+          return { ok: false, error: "Please share a valid appointment time (for example: 10:00 AM or 2:30 PM)." };
+        }
+        state.booking.time = time;
+        state.idempotency_key = null;
+        return { ok: true };
+      }
+
+      return { ok: false, error: "Please provide a valid value." };
+    }
+
+    function detectFieldsToEdit(msg) {
+      const m = msg.toLowerCase();
+      const fields = [];
+      if (/\b(patient|new|returning)\b/.test(m)) fields.push("patient_type");
+      if (/\b(name)\b/.test(m)) fields.push("name");
+      if (/\b(phone|number|mobile|contact)\b/.test(m)) fields.push("phone");
+      if (/\b(reason|service|treatment|visit|rct|root canal)\b/.test(m)) fields.push("reason");
+      if (/\b(day|date)\b/.test(m)) fields.push("day");
+      if (/\b(time|slot|hour)\b/.test(m)) fields.push("time");
+      return fields;
     }
 
     function getNextMissingField() {
@@ -582,12 +1250,12 @@ if (!/(fix|cracked|bonding|expect|root canal|crown|filling|implant|pain|bleeding
       const b = state.booking;
       return [
         "Please confirm your appointment details:",
-        `• Type: ${state.record_type}`,
+        `• Type: ${state.record_type || "New Booking"}`,
         `• Patient: ${b.patient_type}`,
         `• Name: ${b.name}`,
         `• Phone: ${b.phone}`,
         `• Reason: ${b.reason}`,
-        `• Day: ${b.day}`,
+        `• Date: ${b.day} (${CLINIC_TIMEZONE})`,
         `• Time: ${b.time}`,
         "\nReply 'Yes' to confirm or tell me what to change."
       ].join("\n");
@@ -596,161 +1264,557 @@ if (!/(fix|cracked|bonding|expect|root canal|crown|filling|implant|pain|bleeding
     function advanceAfterBookingUpdate(introPrefix = "") {
       const nextKey = getNextMissingField();
       if (nextKey) {
+        state.mode = "collecting";
         addBotMessage(
-          introPrefix ? `${introPrefix}\n\n${STEP_PROMPTS[nextKey]}` : STEP_PROMPTS[nextKey],
-          "Booking state"
+          introPrefix ? `${introPrefix}\n\n${STEP_PROMPTS[nextKey]}` : STEP_PROMPTS[nextKey]
         );
       } else {
         state.mode = "confirming";
         addBotMessage(
           introPrefix ? `${introPrefix}\n\n${formatSummary()}` : formatSummary(),
-          "Booking summary"
+          false,
+          [
+            { label: "Confirm Booking", value: "Yes", primary: true },
+            { label: "Change Time", value: "Change time" }
+          ]
         );
       }
     }
 
-    async function saveBookingToSheet() {
+    async function saveBookingToSheet(reqSeq) {
+      if (state.mode === "saving") {
+        addBotMessage("Your booking is already being saved. Please wait a moment.");
+        return;
+      }
       if (!WEB_APP_URL || WEB_APP_URL.includes("YAHAN_APNA")) {
-        addBotMessage("Please add your deployed Google Apps Script Web App URL in WEB_APP_URL first.", "Config needed");
+        addBotMessage("Please configure your Google Apps Script Web App URL first.");
         return;
       }
 
-      addBotMessage("Saving your appointment to our schedule...", "Backend sync");
+      if (!state.idempotency_key) {
+        state.idempotency_key = "idem_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+      }
+
+      const prevMode = state.mode;
+      state.mode = "saving";
+      addBotMessage("Saving your appointment to our schedule...");
+
       try {
-        const res = await fetch(WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "save_booking",
-            record_type: state.record_type,
-            ...state.booking
-          })
+        const data = await postBackendAction("save_booking", {
+          idempotency_key: state.idempotency_key,
+          record_type: state.record_type,
+          timezone: CLINIC_TIMEZONE,
+          ...state.booking
         });
-        const data = await res.json();
-        if (data.ok) {
+        if (reqSeq !== sessionSeq) return;
+
+        if (data.ok && data.booking_id) {
+          recordMetric("bookings");
           addBotMessage(
-            `Confirmed! Your booking ID is ${data.booking_id}. We look forward to seeing you at Bright Smile Dental.`,
-            "Saved to Google Sheet"
+            `Confirmed! Your booking ID is ${data.booking_id} for ${state.booking.day} at ${state.booking.time}. Please save this ID along with your phone number in case you need to reschedule or cancel.`
           );
           state = createInitialState();
         } else {
-          addBotMessage("Could not save booking automatically. Please try again or check Apps Script logs.", "Backend error");
+          state.mode = prevMode;
+          recordMetric("errors");
+          addBotMessage(formatBackendError(data, "Could not save booking automatically. Please try again."));
         }
-      } catch (err) {
-        console.error("Save error:", err);
-        addBotMessage("Network error while saving booking. Check Console (F12) and Apps Script deployment.", "Network error");
+      } catch (_) {
+        if (reqSeq !== sessionSeq) return;
+        state.mode = prevMode;
+        recordMetric("errors");
+        addBotMessage("Network or timeout error while saving booking. Your details are kept—please try again.");
       }
     }
 
-    async function callAiFallback(msg, forceBookingContext = false) {
+    async function runCancelBooking(reqSeq) {
+      state.mode = "saving";
+      addBotMessage("Verifying and cancelling your appointment...");
+      try {
+        const data = await postBackendAction("cancel_booking", {
+          booking_id: manageState.booking_id,
+          phone: manageState.phone
+        });
+        if (reqSeq !== sessionSeq) return;
+        state.mode = "idle";
+
+        if (data.ok) {
+          recordMetric("cancels");
+          addBotMessage(
+            `Appointment ${data.booking_id} has been cancelled. Let me know if you'd like to book another visit later.`
+          );
+          manageState = createInitialManageState();
+        } else {
+          recordMetric("errors");
+          addBotMessage(formatBackendError(data, "Could not cancel appointment."));
+          manageState.active = "cancel_lookup";
+          manageState.booking_id = "";
+          manageState.phone = "";
+        }
+      } catch (_) {
+        if (reqSeq !== sessionSeq) return;
+        state.mode = "idle";
+        recordMetric("errors");
+        addBotMessage("Network error while cancelling. Please try again.");
+      }
+    }
+
+    async function runRescheduleBooking(reqSeq) {
+      state.mode = "saving";
+      addBotMessage("Verifying and updating your appointment slot...");
+      try {
+        const data = await postBackendAction("reschedule_booking", {
+          booking_id: manageState.booking_id,
+          phone: manageState.phone,
+          day: manageState.day,
+          date_iso: manageState.date_iso,
+          time: manageState.time,
+          timezone: CLINIC_TIMEZONE
+        });
+        if (reqSeq !== sessionSeq) return;
+        state.mode = "idle";
+
+        if (data.ok) {
+          recordMetric("reschedules");
+          addBotMessage(
+            `Appointment ${data.booking_id} is rescheduled to ${data.day} at ${data.time}.`
+          );
+          manageState = createInitialManageState();
+        } else {
+          recordMetric("errors");
+          addBotMessage(formatBackendError(data, "Could not reschedule appointment."));
+          if (data.code === "CLOSED_DAY" || data.code === "OUTSIDE_HOURS" || data.code === "SLOT_UNAVAILABLE") {
+            manageState.active = "reschedule_day";
+            addBotMessage("Which new day (Mon–Sat) and time would you prefer?");
+          } else if (data.code === "BOOKING_NOT_FOUND") {
+            manageState.active = "reschedule_lookup";
+            manageState.booking_id = "";
+            manageState.phone = "";
+          }
+        }
+      } catch (_) {
+        if (reqSeq !== sessionSeq) return;
+        state.mode = "idle";
+        recordMetric("errors");
+        addBotMessage("Network error while rescheduling. Please try again.");
+      }
+    }
+
+    // A01: Require BOTH Booking ID and 10-digit Phone Number for Cancel & Reschedule
+    async function handleCancelOrRescheduleFlow(msg, reqSeq) {
+      const idMatch = extractBookingId(msg);
+      const phoneMatch = extractPhoneNumber(msg);
+
+      if (manageState.active === "cancel_lookup") {
+        if (idMatch) manageState.booking_id = idMatch;
+        if (phoneMatch) manageState.phone = phoneMatch;
+
+        if (!manageState.booking_id && !manageState.phone) {
+          addBotMessage("To verify ownership, please share your Booking ID (like BSD-1234) and your 10-digit phone number.");
+          return true;
+        }
+        if (!manageState.booking_id) {
+          addBotMessage("Thank you. Please also share your Booking ID (like BSD-1234) to verify your appointment.");
+          return true;
+        }
+        if (!manageState.phone) {
+          addBotMessage(`Got ${manageState.booking_id}. Please also share the 10-digit phone number used for this booking.`);
+          return true;
+        }
+
+        manageState.active = "cancel_confirm";
+        addBotMessage(
+          `Please confirm: cancel appointment ${manageState.booking_id} (phone ${manageState.phone})?`,
+          false,
+          [
+            { label: "Yes, Cancel", value: "Yes", primary: true },
+            { label: "Keep Appointment", value: "No" }
+          ]
+        );
+        return true;
+      }
+
+      if (manageState.active === "cancel_confirm") {
+        if (/^(yes|yeah|yep|confirm|ok|okay|sure)\s*[.!]*$/i.test(msg.trim())) {
+          await runCancelBooking(reqSeq);
+          return true;
+        }
+        if (/^(no|stop|keep)\b/i.test(msg.trim())) {
+          manageState = createInitialManageState();
+          addBotMessage("Okay, cancellation stopped. Your appointment remains active.");
+          return true;
+        }
+        addBotMessage("Please reply 'Yes' to confirm cancellation or 'No' to keep it.");
+        return true;
+      }
+
+      if (manageState.active === "reschedule_lookup") {
+        if (idMatch) manageState.booking_id = idMatch;
+        if (phoneMatch) manageState.phone = phoneMatch;
+
+        if (!manageState.booking_id && !manageState.phone) {
+          addBotMessage("To verify ownership, please share your Booking ID (like BSD-1234) and your 10-digit phone number.");
+          return true;
+        }
+        if (!manageState.booking_id) {
+          addBotMessage("Thank you. Please also share your Booking ID (like BSD-1234) to verify your appointment.");
+          return true;
+        }
+        if (!manageState.phone) {
+          addBotMessage(`Got ${manageState.booking_id}. Please also share the 10-digit phone number used for this booking.`);
+          return true;
+        }
+
+        manageState.active = "reschedule_day";
+        addBotMessage("Verified. Which new day (Mon–Sat, closed Sundays) would you like?");
+        return true;
+      }
+
+      if (manageState.active === "reschedule_day") {
+        const dated = resolveDatedDay(msg);
+        const time = normalizeTime(msg);
+        if (!dated) {
+          addBotMessage("Please choose a valid day from Monday to Saturday.");
+          return true;
+        }
+        if (dated.past) {
+          addBotMessage("That date is in the past. Please choose an upcoming date from Monday to Saturday.");
+          return true;
+        }
+        if (dated.weekday === "Sunday") {
+          addBotMessage("We are closed on Sundays. Please choose Monday to Saturday.");
+          return true;
+        }
+        manageState.day = dated.label;
+        manageState.date_iso = dated.dateIso;
+        if (time) {
+          manageState.time = time;
+          manageState.active = "reschedule_confirm";
+          addBotMessage(
+            `Confirm rescheduling ${manageState.booking_id} to ${manageState.day} at ${manageState.time}?`,
+            false,
+            [
+              { label: "Confirm Change", value: "Yes", primary: true },
+              { label: "Cancel", value: "No" }
+            ]
+          );
+          return true;
+        }
+        manageState.active = "reschedule_time";
+        addBotMessage("What new time do you prefer (for example: 10:00 AM or 2:30 PM)?");
+        return true;
+      }
+
+      if (manageState.active === "reschedule_time") {
+        const time = normalizeTime(msg);
+        if (!time) {
+          addBotMessage("Please enter a valid time (for example: 10:00 AM or 2:30 PM).");
+          return true;
+        }
+        manageState.time = time;
+        manageState.active = "reschedule_confirm";
+        addBotMessage(
+          `Confirm rescheduling ${manageState.booking_id} to ${manageState.day} at ${manageState.time}?`,
+          false,
+          [
+            { label: "Confirm Change", value: "Yes", primary: true },
+            { label: "Cancel", value: "No" }
+          ]
+        );
+        return true;
+      }
+
+      if (manageState.active === "reschedule_confirm") {
+        if (/^(yes|yeah|yep|confirm|ok|okay|sure)\s*[.!]*$/i.test(msg.trim())) {
+          await runRescheduleBooking(reqSeq);
+          return true;
+        }
+        if (/^(no|stop)\b/i.test(msg.trim())) {
+          manageState = createInitialManageState();
+          addBotMessage("Reschedule cancelled. Your original appointment stays unchanged.");
+          return true;
+        }
+        addBotMessage("Reply 'Yes' to confirm the new slot or 'No' to keep your existing appointment.");
+        return true;
+      }
+
+      return false;
+    }
+
+    function buildMinimizedAiState() {
+      return {
+        mode: state.mode,
+        record_type: state.record_type,
+        expected_field: getNextMissingField(),
+        missing_fields: BOOKING_STEPS.filter((k) => !state.booking[k])
+      };
+    }
+
+    async function callAiFallback(msg, forceBookingContext = false, reqSeq = sessionSeq) {
       if (!WEB_APP_URL || WEB_APP_URL.includes("YAHAN_APNA")) {
-        addBotMessage("Add your Apps Script Web App URL to enable Gemini fallback.", "Fallback config needed");
+        addBotMessage("Please configure your Google Apps Script Web App URL to enable AI fallback.");
         return false;
       }
 
+      recordMetric("ai_calls");
+
       try {
-        const res = await fetch(WEB_APP_URL, {
-          method: "POST",
-          body: JSON.stringify({
-            action: "ai_fallback",
-            message: msg,
-            state: state
-          })
+        const data = await postBackendAction("ai_fallback", {
+          message: redactPiiForAi(msg),
+          state: buildMinimizedAiState()
         });
-        const data = await res.json();
-console.log("AI RAW DATA:", data);
+        if (reqSeq !== sessionSeq) return false;
+
         if (!data.ok || !data.ai) {
-          console.warn("AI fallback response issue:", data);
+          recordMetric("errors");
           return false;
         }
 
         const ai = data.ai;
-        if (ai.extracted) {
+        if ((forceBookingContext || state.mode === "collecting") && ai.extracted && typeof ai.extracted === "object") {
           for (const key of BOOKING_STEPS) {
             const val = ai.extracted[key];
             if (val && !state.booking[key]) {
-              if (key === "phone") {
-                const d = String(val).replace(/\D/g, "");
-                if (isValidPhone(d)) state.booking.phone = d.slice(-10);
-              } else {
-                state.booking[key] = String(val).trim();
-              }
+              applyValidatedField(key, String(val));
             }
           }
         }
 
-        if (forceBookingContext || ai.intent === "booking" || ai.intent === "reschedule" || ai.intent === "cancel") {
-          state.record_type = ai.intent === "reschedule" ? "Reschedule" : ai.intent === "cancel" ? "Cancel" : "New Booking";
+        if (forceBookingContext || ai.intent === "booking") {
+          state.record_type = "New Booking";
           state.mode = "collecting";
           advanceAfterBookingUpdate(ai.reply || "Got it.");
           return true;
         }
 
-        addBotMessage(ai.reply || "How can I assist you today?", "Gemini fallback");
+        addBotMessage(ai.reply || "How can I assist you today?");
         return true;
-      } catch (err) {
-        console.error("AI fallback error:", err);
+      } catch (_) {
+        if (reqSeq !== sessionSeq) return false;
+        recordMetric("errors");
         return false;
       }
     }
 
-    async function handleUserMessage(msg) {
+    async function handleUserMessage(rawMsg) {
+      const msg = String(rawMsg || "").trim().slice(0, MAX_INPUT_LEN);
+      if (!msg) return;
+
+      const reqSeq = sessionSeq;
+      recordMetric("messages");
       addUserMessage(msg);
 
-      // 1. Emergency overrides everything (0 AI tokens)
       if (isEmergency(msg)) {
+        recordMetric("local_handled");
+        recordMetric("handoffs");
         addBotMessage(
-          "Dental emergency alert: If you have severe swelling, trouble breathing/swallowing, or dental trauma, please call 911 or visit the nearest emergency room right away. For urgent tooth pain during clinic hours, call our Austin front desk immediately.",
-          "Emergency rule (0 AI tokens)",
+          "Dental emergency alert: If you have severe swelling, trouble breathing/swallowing, or dental trauma, please call 911 or visit the nearest emergency room right away. For urgent tooth pain during clinic hours, call our Austin front desk immediately at (512) 555-0148.",
           true
         );
         return;
       }
 
-      // 2. Greeting (0 AI tokens)
-      if (/^(hi|hello|hey|good morning|good afternoon|good evening|namaste)\b/i.test(msg.trim())) {
+      if (state.mode === "saving") {
+        addBotMessage("Please wait while we finish updating your appointment.");
+        return;
+      }
+
+      if (isPromptInjectionAttempt(msg)) {
+        recordMetric("local_handled");
         addBotMessage(
-          "Hello! Welcome to Bright Smile Dental. Ask about hours, location, insurance, or services, or say 'book appointment' to schedule.",
-          "Local rule (0 AI tokens)"
+          "I can only help with Bright Smile Dental appointments, hours, location, insurance, and services."
         );
         return;
       }
 
-      // 3. Confirmation step
-      if (state.mode === "confirming") {
-        if (/^(yes|yeah|yep|confirm|ok|okay|sure)\b/i.test(msg.trim())) {
-          await saveBookingToSheet();
-          return;
-        }
-        if (/^(no|cancel|wrong|change)\b/i.test(msg.trim())) {
-          state.mode = "collecting";
-          addBotMessage("No problem! Which detail would you like to update (name, phone, reason, day, or time)?", "Local rule (0 AI tokens)");
-          return;
-        }
+      if (state.mode !== "idle" && /^(stop|exit|abort|start over|restart draft)\b/i.test(msg)) {
+        recordMetric("local_handled");
+        state = createInitialState();
+        addBotMessage("Your unfinished booking draft has been cleared. How can I help you today?");
+        return;
       }
 
-      // 4. Active booking collection step
+      if (callbackState.active) {
+        recordMetric("local_handled");
+        const phone = extractPhoneNumber(msg);
+        const name = extractNameValue(msg) || (!phone && msg.length >= 2 && msg.length <= 50 ? msg : "");
+        if (name && !callbackState.name) callbackState.name = name;
+        if (phone && !callbackState.phone) callbackState.phone = phone;
+
+        if (!callbackState.name) {
+          addBotMessage("Please share your full name for the front desk callback.");
+          return;
+        }
+        if (!callbackState.phone) {
+          addBotMessage("Please share your 10-digit phone number so our front desk can call you back.");
+          return;
+        }
+        const ticketName = callbackState.name;
+        const ticketPhone = callbackState.phone;
+        callbackState = { active: false, name: "", phone: "" };
+        addBotMessage(
+          `Callback request logged for ${ticketName} (${ticketPhone}). Our Austin front desk will call you during clinic hours, or you can call (512) 555-0148 directly.`
+        );
+        return;
+      }
+
+      if (isHumanHandoffRequest(msg)) {
+        recordMetric("local_handled");
+        recordMetric("handoffs");
+        const name = extractNameValue(msg);
+        const phone = extractPhoneNumber(msg);
+        if (name && phone) {
+          addBotMessage(
+            `Callback request logged for ${name} (${phone}). Our Austin front desk will reach out during clinic hours, or call (512) 555-0148.`
+          );
+          return;
+        }
+        callbackState = { active: true, name: name || "", phone: phone || "" };
+        addBotMessage(
+          `${CLINIC_FACTS.handoff}\n\nWould you like to leave your name and 10-digit phone number for a callback?`
+        );
+        return;
+      }
+
+      if (manageState.active && await handleCancelOrRescheduleFlow(msg, reqSeq)) {
+        recordMetric("local_handled");
+        return;
+      }
+
+      const coreMsg = stripLeadingGreeting(msg);
+      const isPolicyQuestion = /\b(policy|policies|cancellation policy|reschedule policy|how do i cancel|how do i reschedule|what happens if)\b/i.test(coreMsg);
+      const hasBookingActionWord = !isPolicyQuestion && /\b(book|appointment|schedule|reschedule|cancel)\b/i.test(coreMsg);
+
+      if (state.mode === "idle" && !coreMsg) {
+        recordMetric("local_handled");
+        addBotMessage(
+          "Hello! Welcome to Bright Smile Dental. Ask about hours, location, insurance, or services, or say 'book', 'reschedule', or 'cancel'."
+        );
+        return;
+      }
+
+      if (state.mode === "editing") {
+        recordMetric("local_handled");
+        const extracted = extractSimpleFields(coreMsg);
+        let updatedAny = false;
+
+        for (const [k, v] of Object.entries(extracted)) {
+          if (k === "date_iso") continue;
+          const res = applyValidatedField(k, v, extracted);
+          if (res.ok) updatedAny = true;
+        }
+
+        const requestedFields = detectFieldsToEdit(coreMsg);
+        const missingRequested = requestedFields.filter((f) => {
+          if (f === "name") return !extracted.name;
+          if (f === "reason") return !extracted.reason;
+          if (f === "phone") return !extracted.phone;
+          if (f === "day") return !extracted.day;
+          if (f === "time") return !extracted.time;
+          if (f === "patient_type") return !extracted.patient_type;
+          return false;
+        });
+
+        if (missingRequested.length > 0 && !updatedAny) {
+          state.editingField = missingRequested[0];
+          const promptText = missingRequested.length > 1
+            ? `Sure! Please share your ${missingRequested.map((f) => f.replace("_", " ")).join(" and ")}.`
+            : STEP_PROMPTS[missingRequested[0]];
+          addBotMessage(promptText);
+          return;
+        }
+
+        if (state.editingField && !updatedAny) {
+          const result = applyValidatedField(state.editingField, coreMsg, extracted);
+          if (!result.ok) {
+            addBotMessage(result.skipPromptError ? STEP_PROMPTS[state.editingField] : result.error);
+            return;
+          }
+          updatedAny = true;
+        } else if (!updatedAny) {
+          addBotMessage("Which detail would you like to change (name, phone, reason, date, or time)?");
+          return;
+        }
+
+        state.editingField = null;
+        if (missingRequested.length > 0) {
+          state.editingField = missingRequested[0];
+          addBotMessage(`Updated. Now please share your ${missingRequested[0].replace("_", " ")}.`);
+          return;
+        }
+        advanceAfterBookingUpdate("Updated.");
+        return;
+      }
+
+      if (state.mode === "confirming") {
+        recordMetric("local_handled");
+        const hasChangeIntent = /\b(no|change|edit|wrong|update|modify|actually|instead|but)\b/i.test(coreMsg);
+        const targetFields = detectFieldsToEdit(coreMsg);
+
+        if (!hasChangeIntent && targetFields.length === 0 && /^(yes|yeah|yep|confirm|ok|okay|sure)\s*[.!]*$/i.test(coreMsg)) {
+          await saveBookingToSheet(reqSeq);
+          return;
+        }
+
+        if (hasChangeIntent || targetFields.length > 0) {
+          state.mode = "editing";
+          const extracted = extractSimpleFields(coreMsg);
+          let updatedAny = false;
+          for (const [k, v] of Object.entries(extracted)) {
+            if (k === "date_iso") continue;
+            const res = applyValidatedField(k, v, extracted);
+            if (res.ok) updatedAny = true;
+          }
+
+          if (updatedAny) {
+            state.editingField = null;
+            advanceAfterBookingUpdate("Updated.");
+            return;
+          }
+
+          if (targetFields.length === 1) {
+            state.editingField = targetFields[0];
+            addBotMessage(STEP_PROMPTS[targetFields[0]]);
+          } else if (targetFields.length > 1) {
+            state.editingField = targetFields[0];
+            addBotMessage(`No problem! Please share your ${targetFields.map((f) => f.replace("_", " ")).join(" and ")}.`);
+          } else {
+            state.editingField = null;
+            addBotMessage("No problem! Which detail would you like to change (name, phone, reason, date, or time)?");
+          }
+          return;
+        }
+
+        addBotMessage("Please reply 'Yes' to confirm your appointment, or tell me what you would like to change.");
+        return;
+      }
+
       if (state.mode === "collecting") {
+        recordMetric("local_handled");
         const currentKey = getNextMissingField();
-        const extracted = extractSimpleFields(msg);
-        Object.assign(state.booking, extracted);
+        const isExplicitQuestion = /\?|\b(what|where|when|how|do you|does|accept|accepted|hours|address|parking|insurance|price|cost)\b/i.test(coreMsg);
+
+        const extracted = extractSimpleFields(coreMsg);
+        for (const [k, v] of Object.entries(extracted)) {
+          if (k === "date_iso") continue;
+          if (!state.booking[k]) {
+            applyValidatedField(k, v, extracted);
+          }
+        }
 
         if (currentKey && !state.booking[currentKey]) {
-          if (currentKey === "phone") {
-            const digits = msg.replace(/\D/g, "");
-            if (!isValidPhone(digits)) {
-              addBotMessage("Please enter a valid 10-digit phone number (for example: 5125550194).", "Validation rule (0 AI tokens)");
+          if (isExplicitQuestion) {
+            const inlineFaq = matchMultipleLocalFaqs(coreMsg);
+            if (inlineFaq) {
+              addBotMessage(`${inlineFaq}\n\n${STEP_PROMPTS[currentKey]}`);
               return;
             }
-            state.booking.phone = digits.slice(-10);
-          } else if (currentKey === "name") {
-            const cleanName = msg.trim();
-            if (cleanName.length < 2 || /^\d+$/.test(cleanName)) {
-              addBotMessage("Please share your full name so I can put it on the appointment.", "Validation rule (0 AI tokens)");
-              return;
-            }
-            state.booking.name = cleanName;
-          } else {
-            state.booking[currentKey] = msg.trim();
+          }
+
+          const check = applyValidatedField(currentKey, coreMsg, extracted);
+          if (!check.ok) {
+            addBotMessage(check.skipPromptError ? STEP_PROMPTS[currentKey] : check.error);
+            return;
           }
         }
 
@@ -758,32 +1822,86 @@ console.log("AI RAW DATA:", data);
         return;
       }
 
-      // 5. Booking / multi-detail message -> let Gemini extract all fields at once if possible
-      if (/\b(book|appointment|schedule|reschedule|cancel)\b/i.test(msg)) {
-        state.mode = "collecting";
-        state.record_type = /\breschedule\b/i.test(msg) ? "Reschedule" : /\bcancel\b/i.test(msg) ? "Cancel" : "New Booking";
-        Object.assign(state.booking, extractSimpleFields(msg));
+      if (hasBookingActionWord) {
+        if (/\bcancel\b/i.test(coreMsg)) {
+          recordMetric("local_handled");
+          const foundId = extractBookingId(coreMsg);
+          const foundPhone = extractPhoneNumber(coreMsg);
+          manageState = { active: "cancel_lookup", booking_id: foundId, phone: foundPhone, day: "", date_iso: "", time: "" };
+          if (foundId && foundPhone) {
+            manageState.active = "cancel_confirm";
+            addBotMessage(
+              `Please confirm: cancel appointment ${foundId} (phone ${foundPhone})?`,
+              false,
+              [
+                { label: "Yes, Cancel", value: "Yes", primary: true },
+                { label: "Keep Appointment", value: "No" }
+              ]
+            );
+          } else if (foundId) {
+            addBotMessage(`Got ${foundId}. Please also share the 10-digit phone number used for this booking.`);
+          } else if (foundPhone) {
+            addBotMessage("Thank you. Please also share your Booking ID (like BSD-4515) to verify your appointment.");
+          } else {
+            addBotMessage("Sure, I can help cancel your appointment. Please share your Booking ID (like BSD-4515) and your 10-digit phone number.");
+          }
+          return;
+        }
 
-        const aiWorked = await callAiFallback(msg, true);
-        if (!aiWorked) {
+        if (/\breschedule\b/i.test(coreMsg)) {
+          recordMetric("local_handled");
+          const foundId = extractBookingId(coreMsg);
+          const foundPhone = extractPhoneNumber(coreMsg);
+          manageState = { active: "reschedule_lookup", booking_id: foundId, phone: foundPhone, day: "", date_iso: "", time: "" };
+          if (foundId && foundPhone) {
+            manageState.active = "reschedule_day";
+            addBotMessage("Verified. Which new day (Mon–Sat, closed Sundays) would you like?");
+          } else if (foundId) {
+            addBotMessage(`Got ${foundId}. Please also share the 10-digit phone number used for this booking.`);
+          } else if (foundPhone) {
+            addBotMessage("Thank you. Please also share your Booking ID (like BSD-4515) to verify your appointment.");
+          } else {
+            addBotMessage("Sure, let's reschedule your appointment. Please share your Booking ID (like BSD-4515) and your 10-digit phone number.");
+          }
+          return;
+        }
+
+        state.mode = "collecting";
+        state.record_type = "New Booking";
+        const extracted = extractSimpleFields(coreMsg);
+        for (const [k, v] of Object.entries(extracted)) {
+          if (k === "date_iso") continue;
+          if (!state.booking[k]) applyValidatedField(k, v, extracted);
+        }
+
+        const isObviousSimpleBooking =
+          coreMsg.split(/\s+/).length <= 6 &&
+          !/\b(but|however|except|before|after|between|around|actually|instead)\b/i.test(coreMsg);
+
+        if (isObviousSimpleBooking) {
+          recordMetric("local_handled");
+          advanceAfterBookingUpdate(`Sure, let's get your ${state.record_type.toLowerCase()} started.`);
+          return;
+        }
+
+        const aiWorked = await callAiFallback(coreMsg, true, reqSeq);
+        if (!aiWorked && reqSeq === sessionSeq) {
           advanceAfterBookingUpdate(`Sure, let's get your ${state.record_type.toLowerCase()} started.`);
         }
         return;
       }
 
-      // 6. Direct single-topic FAQ match (0 AI tokens)
-      const faqAnswer = matchLocalFaq(msg);
+      const faqAnswer = matchMultipleLocalFaqs(coreMsg);
       if (faqAnswer) {
-        addBotMessage(faqAnswer, "Local FAQ (0 AI tokens)");
+        recordMetric("local_handled");
+        addBotMessage(faqAnswer);
         return;
       }
 
-      // 7. Fallback to Gemini via Apps Script backend for complex / unfamiliar queries
-      const ok = await callAiFallback(msg, false);
-      if (!ok) {
+      const ok = await callAiFallback(coreMsg, false, reqSeq);
+      if (!ok && reqSeq === sessionSeq) {
         addBotMessage(
-          "I couldn't reach AI fallback right now. You can ask about hours, address, insurance, or services, or type 'book appointment'.",
-          "Fallback unavailable"
+          "I couldn't reach AI fallback right now. You can ask about hours, address, insurance, or services, or type 'book appointment'."
         );
       }
     }
